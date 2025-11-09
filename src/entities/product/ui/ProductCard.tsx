@@ -2,13 +2,25 @@ import React from 'react';
 import { useCartStore } from '../model/useCartStore';
 import { getProductImage } from '../../../shared/config/productImages';
 
-export const ProductCard = ({ product }) => {
+interface Product {
+  id: string;
+  name: string;
+  originalPrice: string | null;
+  price: string;
+  category: 'hoodies' | 'shorts';
+}
+
+interface ProductCardProps {
+  product: Product;
+}
+
+export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { cart, likes, addToCart, removeFromCart, toggleLike } = useCartStore();
 
   const isInCart = cart.has(product.id);
   const isLiked = likes.has(product.id);
 
-  const handleCartClick = () => {
+  const handleCartClick = (): void => {
     if (isInCart) {
       removeFromCart(product.id);
     } else {
@@ -16,14 +28,22 @@ export const ProductCard = ({ product }) => {
     }
   };
 
-  const handleLikeClick = (e) => {
+  const handleLikeClick = (e: React.MouseEvent<HTMLButtonElement>): void => {
     e.preventDefault();
     toggleLike(product.id);
   };
 
+  const calculateDiscount = (): number => {
+    if (!product.originalPrice) return 0;
+    
+    const price = parseFloat(product.price.replace(' ₽', '').replace(/\s/g, ''));
+    const originalPrice = parseFloat(product.originalPrice.replace(' ₽', '').replace(/\s/g, ''));
+    
+    return Math.round((1 - price / originalPrice) * 100);
+  };
+
   return (
     <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-200">
-      {/* Изображение товара */}
       <div className="relative overflow-hidden">
         <img
           src={getProductImage(product.id)}
@@ -31,14 +51,12 @@ export const ProductCard = ({ product }) => {
           className="w-full h-48 object-cover"
         />
         
-        {/* Бейдж скидки */}
         {product.originalPrice && (
           <div className="absolute top-3 left-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">
-            -{Math.round((1 - parseFloat(product.price) / parseFloat(product.originalPrice)) * 100)}%
+            -{calculateDiscount()}%
           </div>
         )}
         
-        {/* Кнопка избранного */}
         <button
           onClick={handleLikeClick}
           className="absolute top-3 right-3 bg-white bg-opacity-90 hover:bg-opacity-100 w-8 h-8 rounded-full flex items-center justify-center shadow-sm"
@@ -51,22 +69,18 @@ export const ProductCard = ({ product }) => {
         </button>
       </div>
 
-      {/* Контент карточки */}
       <div className="p-4">
-        {/* Название товара */}
         <h3 className="text-gray-900 font-medium mb-2 line-clamp-2">
           {product.name}
         </h3>
 
-        {/* Цены */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="text-green-600 font-bold text-lg">{product.price} ₽</span>
+          <span className="text-green-600 font-bold text-lg">{product.price}</span>
           {product.originalPrice && (
-            <span className="text-gray-500 line-through text-sm">{product.originalPrice} ₽</span>
+            <span className="text-gray-500 line-through text-sm">{product.originalPrice}</span>
           )}
         </div>
 
-        {/* Кнопка корзины */}
         <button
           onClick={handleCartClick}
           className={`w-full py-2 rounded-lg font-medium transition-colors ${

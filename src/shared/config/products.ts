@@ -1,4 +1,12 @@
-export const products = [
+export interface Product {
+  id: string;
+  name: string;
+  originalPrice: string | null;
+  price: string;
+  category: 'hoodies' | 'shorts';
+}
+
+export const products: Product[] = [
   {
     id: '999-p-100-r',
     name: 'Худи с принтом',

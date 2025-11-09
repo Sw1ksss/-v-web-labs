@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const Footer = () => {
+export const Footer: React.FC = () => {
   return (
     <footer className="bg-white border-t border-gray-200">
       {/* Десктопная версия */}
@@ -28,19 +28,31 @@ export const Footer = () => {
       {/* Мобильная версия */}
       <div className="md:hidden bg-white border-t border-gray-200">
         <div className="flex justify-around items-center py-3">
-          <button className="flex flex-col items-center text-gray-600 p-2 rounded-lg hover:bg-gray-100">
+          <button 
+            className="flex flex-col items-center text-gray-600 p-2 rounded-lg hover:bg-gray-100"
+            onClick={() => {/* обработчик клика */}}
+          >
             <span className="text-xl">🏠</span>
             <span className="text-xs mt-1">Главная</span>
           </button>
-          <button className="flex flex-col items-center text-gray-600 p-2 rounded-lg hover:bg-gray-100">
+          <button 
+            className="flex flex-col items-center text-gray-600 p-2 rounded-lg hover:bg-gray-100"
+            onClick={() => {/* обработчик клика */}}
+          >
             <span className="text-xl">🔍</span>
             <span className="text-xs mt-1">Поиск</span>
           </button>
-          <button className="flex flex-col items-center text-gray-600 p-2 rounded-lg hover:bg-gray-100">
+          <button 
+            className="flex flex-col items-center text-gray-600 p-2 rounded-lg hover:bg-gray-100"
+            onClick={() => {/* обработчик клика */}}
+          >
             <span className="text-xl">❤️</span>
             <span className="text-xs mt-1">Избранное</span>
           </button>
-          <button className="flex flex-col items-center text-gray-600 p-2 rounded-lg hover:bg-gray-100">
+          <button 
+            className="flex flex-col items-center text-gray-600 p-2 rounded-lg hover:bg-gray-100"
+            onClick={() => {/* обработчик клика */}}
+          >
             <span className="text-xl">🛒</span>
             <span className="text-xs mt-1">Корзина</span>
           </button>

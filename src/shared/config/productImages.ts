@@ -7,7 +7,17 @@ import shorts2 from '../../assets/images/shorts2.jpg';
 import shorts3 from '../../assets/images/shorts3.jpg';
 import shorts4 from '../../assets/images/shorts4.jpg';
 
-export const productImages = {
+type ProductId = 
+  | '999-p-100-r'
+  | '1199-p'
+  | '1099-p-50-r'
+  | '1299-p'
+  | '999-p-100-r-shorts'
+  | '1199-p-shorts'
+  | '899-p-shorts'
+  | '1099-p-30-r-shorts';
+
+export const productImages: Record<ProductId, string> = {
   '999-p-100-r': hoodie1,
   '1199-p': hoodie2,
   '1099-p-50-r': hoodie3,
@@ -18,6 +28,6 @@ export const productImages = {
   '1099-p-30-r-shorts': shorts4,
 };
 
-export const getProductImage = (productId) => {
-  return productImages[productId] || hoodie1;
+export const getProductImage = (productId: string): string => {
+  return productImages[productId as ProductId] || hoodie1;
 };
