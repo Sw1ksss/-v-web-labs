@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин</title>
+    <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="#"><img src="home-icon.png" alt="Главная"></a>
+        </div>
+        <div class="search">
+            <input id="search-input" type="text" placeholder="Поиск...">
+            <span class="search-icon">🔍</span>
+        </div>
+        <div class="icons">
+            <a href="#"><img src="heart-icon.png" alt="Избранное"></a>
+            <a href="#"><img src="cart-icon.png" alt="Корзина"></a>
+        </div>
+    </header>
+
+
+    <section>
+        <h2>Худи</h2>
+        <div class="products">
+            <div class="product-card">
+                <img src="hoodie.jpg" alt="Худи">
+                <p class="price">999 ₽ <span class="old-price">1199 ₽</span></p>
+                <p class="title">Худи с принтом</p>
+                <button>В корзину</button>
+            </div>
+            <div class="product-card">
+                <img src="hoodie.jpg" alt="Худи">
+                <p class="price">1199 ₽</p>
+                <p class="title">Худи с принтом</p>
+                <button>В корзину</button>
+            </div>
+        </div>
+    </section>
+
+
+    <section>
+        <h2>Шорты</h2>
+        <div class="products">
+            <div class="product-card">
+                <img src="shorts.jpg" alt="Шорты">
+                <p class="price">999 ₽ <span class="old-price">1199 ₽</span></p>
+                <p class="title">Широкие шорты</p>
+                <button>В корзину</button>
+            </div>
+            <div class="product-card">
+                <img src="shorts.jpg" alt="Шорты">
+                <p class="price">1199 ₽</p>
+                <p class="title">Широкие шорты</p>
+                <button>В корзину</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Нижнее мобильное меню -->
+    <nav class="mobile-nav">
+      <a href="#" class="nav-item">
+        <img src="home-icon.png" alt="Главная">
+        <span>Главная</span>
+      </a>
+      <a href="#" class="nav-item">
+        <img src="heart-icon.png" alt="Избранное">
+        <span>Избранное</span>
+      </a>
+      <a href="#" class="nav-item">
+        <img src="cart-icon.png" alt="Корзина">
+        <span>Корзина</span>
+      </a>
+    </nav>
+
+
+    <footer>
+        <p>© 2025 Магазин | <a href="#">Политика и безопасность</a> | <a href="#">Cookie</a></p>
+    </footer>
+
+
+    <script src="src/main.js"></script>
+</body>
+</html>
